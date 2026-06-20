@@ -1,0 +1,378 @@
+# Reading C:/intelFPGA_lite/18.1/modelsim_ase/tcl/vsim/pref.tcl
+# do micro8_run_msim_rtl_verilog.do
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap work rtl_work 
+# Copying C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# 
+# vlog -vlog01compat -work work +incdir+C:/intelFPGA_lite/18.1/micro8 {C:/intelFPGA_lite/18.1/micro8/gates.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:59:52 on Jun 10,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/intelFPGA_lite/18.1/micro8" C:/intelFPGA_lite/18.1/micro8/gates.v 
+# -- Compiling module my_not
+# -- Compiling module my_and
+# -- Compiling module my_or
+# -- Compiling module my_xor
+# -- Compiling module my_nor
+# -- Compiling module my_xnor
+# -- Compiling module my_and8
+# -- Compiling module my_or8
+# -- Compiling module my_xor8
+# -- Compiling module my_not8
+# 
+# Top level modules:
+# 	my_nor
+# 	my_xnor
+# 	my_and8
+# 	my_or8
+# 	my_xor8
+# 	my_not8
+# End time: 22:59:53 on Jun 10,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/intelFPGA_lite/18.1/micro8 {C:/intelFPGA_lite/18.1/micro8/Adder.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:59:53 on Jun 10,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/intelFPGA_lite/18.1/micro8" C:/intelFPGA_lite/18.1/micro8/Adder.v 
+# -- Compiling module half_adder
+# -- Compiling module full_adder
+# -- Compiling module ripple_adder_8
+# -- Compiling module subtractor_8
+# 
+# Top level modules:
+# 	subtractor_8
+# End time: 22:59:53 on Jun 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/intelFPGA_lite/18.1/micro8 {C:/intelFPGA_lite/18.1/micro8/Shifter.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:59:53 on Jun 10,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/intelFPGA_lite/18.1/micro8" C:/intelFPGA_lite/18.1/micro8/Shifter.v 
+# -- Compiling module mux2to1
+# -- Compiling module shift_left
+# -- Compiling module shift_right
+# -- Compiling module shifter
+# 
+# Top level modules:
+# 	shifter
+# End time: 22:59:53 on Jun 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/intelFPGA_lite/18.1/micro8 {C:/intelFPGA_lite/18.1/micro8/Alu.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:59:53 on Jun 10,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/intelFPGA_lite/18.1/micro8" C:/intelFPGA_lite/18.1/micro8/Alu.v 
+# -- Compiling module alu
+# 
+# Top level modules:
+# 	alu
+# End time: 22:59:53 on Jun 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/intelFPGA_lite/18.1/micro8 {C:/intelFPGA_lite/18.1/micro8/Regfile.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:59:53 on Jun 10,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/intelFPGA_lite/18.1/micro8" C:/intelFPGA_lite/18.1/micro8/Regfile.v 
+# -- Compiling module regfile
+# 
+# Top level modules:
+# 	regfile
+# End time: 22:59:53 on Jun 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/intelFPGA_lite/18.1/micro8 {C:/intelFPGA_lite/18.1/micro8/Memory.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:59:53 on Jun 10,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/intelFPGA_lite/18.1/micro8" C:/intelFPGA_lite/18.1/micro8/Memory.v 
+# -- Compiling module imem
+# -- Compiling module dmem
+# 
+# Top level modules:
+# 	imem
+# 	dmem
+# End time: 22:59:53 on Jun 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/intelFPGA_lite/18.1/micro8 {C:/intelFPGA_lite/18.1/micro8/control_unit.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:59:54 on Jun 10,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/intelFPGA_lite/18.1/micro8" C:/intelFPGA_lite/18.1/micro8/control_unit.v 
+# -- Compiling module control_unit
+# 
+# Top level modules:
+# 	control_unit
+# End time: 22:59:54 on Jun 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/intelFPGA_lite/18.1/micro8 {C:/intelFPGA_lite/18.1/micro8/datapath.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:59:54 on Jun 10,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/intelFPGA_lite/18.1/micro8" C:/intelFPGA_lite/18.1/micro8/datapath.v 
+# -- Compiling module datapath
+# 
+# Top level modules:
+# 	datapath
+# End time: 22:59:54 on Jun 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/intelFPGA_lite/18.1/micro8 {C:/intelFPGA_lite/18.1/micro8/micro8.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:59:54 on Jun 10,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/intelFPGA_lite/18.1/micro8" C:/intelFPGA_lite/18.1/micro8/micro8.v 
+# -- Compiling module micro8
+# 
+# Top level modules:
+# 	micro8
+# End time: 22:59:54 on Jun 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vlog -vlog01compat -work work +incdir+C:/intelFPGA_lite/18.1/micro8 {C:/intelFPGA_lite/18.1/micro8/tb_micro8.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:59:54 on Jun 10,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/intelFPGA_lite/18.1/micro8" C:/intelFPGA_lite/18.1/micro8/tb_micro8.v 
+# -- Compiling module tb_micro8
+# 
+# Top level modules:
+# 	tb_micro8
+# End time: 22:59:54 on Jun 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work -voptargs="+acc"  tb_micro8
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work -voptargs=""+acc"" tb_micro8 
+# Start time: 22:59:54 on Jun 10,2026
+# Loading work.tb_micro8
+# Loading work.micro8
+# Loading work.control_unit
+# Loading work.datapath
+# Loading work.imem
+# Loading work.regfile
+# Loading work.alu
+# Loading work.ripple_adder_8
+# Loading work.full_adder
+# Loading work.half_adder
+# Loading work.my_xor
+# Loading work.my_and
+# Loading work.my_or
+# Loading work.subtractor_8
+# Loading work.my_not8
+# Loading work.my_not
+# Loading work.my_and8
+# Loading work.my_or8
+# Loading work.my_xor8
+# Loading work.shift_left
+# Loading work.shift_right
+# Loading work.dmem
+# 
+# add wave *
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: Haroon Traders  Hostname: DESKTOP-DM3O5AU  ProcessID: 7608
+#           Attempting to use alternate WLF file "./wlftswgzjz".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftswgzjz
+# view structure
+# .main_pane.structure.interior.cs.body.struct
+# view signals
+# .main_pane.objects.interior.cs.body.tree
+# run -all
+# ===========================================================================
+#   MICRO8 Simulation Start
+#   Benchmark: Sum of MEM[4..7] = 10+20+30+40 = 100
+# ===========================================================================
+#  Time  | State | PC | IR | Op   | R0  | R1  | R2  | R3  | Z | C
+# ---------------------------------------------------------------------------
+#  6000  |  0    | 00 | 00 | 0000 |   0 |   0 |   0 |   0 | 1 | 0
+#  16000  |  0    | 00 | 00 | 0000 |   0 |   0 |   0 |   0 | 1 | 0
+#  26000  |  1    | 01 | b0 | 1011 |   0 |   0 |   0 |   0 | 1 | 0
+#  36000  |  2    | 01 | b0 | 1011 |   0 |   0 |   0 |   0 | 1 | 0
+#  46000  |  4    | 01 | b0 | 1011 |   0 |   0 |   0 |   0 | 1 | 0
+#  56000  |  0    | 01 | b0 | 1011 |   0 |   0 |   0 |   0 | 1 | 0
+#  66000  |  1    | 02 | 94 | 1001 |   0 |   0 |   0 |   0 | 1 | 0
+#  76000  |  2    | 02 | 94 | 1001 |   0 |   0 |   0 |   0 | 1 | 0
+#  86000  |  3    | 02 | 94 | 1001 |   0 |   0 |   0 |   0 | 1 | 0
+#  96000  |  4    | 02 | 94 | 1001 |   0 |   0 |   0 |   0 | 1 | 0
+#  106000  |  0    | 02 | 94 | 1001 |   0 |  10 |   0 |   0 | 1 | 0
+#  116000  |  1    | 03 | 11 | 0001 |   0 |  10 |   0 |   0 | 1 | 0
+#  126000  |  2    | 03 | 11 | 0001 |   0 |  10 |   0 |   0 | 0 | 0
+#  136000  |  4    | 03 | 11 | 0001 |   0 |  10 |   0 |   0 | 0 | 0
+#  146000  |  0    | 03 | 11 | 0001 |  10 |  10 |   0 |   0 | 0 | 0
+#  156000  |  1    | 04 | 95 | 1001 |  10 |  10 |   0 |   0 | 0 | 0
+#  166000  |  2    | 04 | 95 | 1001 |  10 |  10 |   0 |   0 | 1 | 0
+#  176000  |  3    | 04 | 95 | 1001 |  10 |  10 |   0 |   0 | 1 | 0
+#  186000  |  4    | 04 | 95 | 1001 |  10 |  10 |   0 |   0 | 1 | 0
+#  196000  |  0    | 04 | 95 | 1001 |  10 |  20 |   0 |   0 | 1 | 0
+#  206000  |  1    | 05 | 11 | 0001 |  10 |  20 |   0 |   0 | 1 | 0
+#  216000  |  2    | 05 | 11 | 0001 |  10 |  20 |   0 |   0 | 0 | 0
+#  226000  |  4    | 05 | 11 | 0001 |  10 |  20 |   0 |   0 | 0 | 0
+#  236000  |  0    | 05 | 11 | 0001 |  30 |  20 |   0 |   0 | 0 | 0
+#  246000  |  1    | 06 | 96 | 1001 |  30 |  20 |   0 |   0 | 0 | 0
+#  256000  |  2    | 06 | 96 | 1001 |  30 |  20 |   0 |   0 | 1 | 0
+#  266000  |  3    | 06 | 96 | 1001 |  30 |  20 |   0 |   0 | 1 | 0
+#  276000  |  4    | 06 | 96 | 1001 |  30 |  20 |   0 |   0 | 1 | 0
+#  286000  |  0    | 06 | 96 | 1001 |  30 |  30 |   0 |   0 | 1 | 0
+#  296000  |  1    | 07 | 11 | 0001 |  30 |  30 |   0 |   0 | 1 | 0
+#  306000  |  2    | 07 | 11 | 0001 |  30 |  30 |   0 |   0 | 0 | 0
+#  316000  |  4    | 07 | 11 | 0001 |  30 |  30 |   0 |   0 | 0 | 0
+#  326000  |  0    | 07 | 11 | 0001 |  60 |  30 |   0 |   0 | 0 | 0
+#  336000  |  1    | 08 | 97 | 1001 |  60 |  30 |   0 |   0 | 0 | 0
+#  346000  |  2    | 08 | 97 | 1001 |  60 |  30 |   0 |   0 | 1 | 0
+#  356000  |  3    | 08 | 97 | 1001 |  60 |  30 |   0 |   0 | 1 | 0
+#  366000  |  4    | 08 | 97 | 1001 |  60 |  30 |   0 |   0 | 1 | 0
+#  376000  |  0    | 08 | 97 | 1001 |  60 |  40 |   0 |   0 | 1 | 0
+#  386000  |  1    | 09 | 11 | 0001 |  60 |  40 |   0 |   0 | 1 | 0
+#  396000  |  2    | 09 | 11 | 0001 |  60 |  40 |   0 |   0 | 0 | 0
+#  406000  |  4    | 09 | 11 | 0001 |  60 |  40 |   0 |   0 | 0 | 0
+#  416000  |  0    | 09 | 11 | 0001 | 100 |  40 |   0 |   0 | 0 | 0
+#  426000  |  1    | 0a | a0 | 1010 | 100 |  40 |   0 |   0 | 0 | 0
+#  436000  |  2    | 0a | a0 | 1010 | 100 |  40 |   0 |   0 | 1 | 0
+#  446000  |  3    | 0a | a0 | 1010 | 100 |  40 |   0 |   0 | 1 | 0
+#  456000  |  0    | 0a | a0 | 1010 | 100 |  40 |   0 |   0 | 1 | 0
+#  466000  |  1    | 0b | 31 | 0011 | 100 |  40 |   0 |   0 | 1 | 0
+#  476000  |  2    | 0b | 31 | 0011 | 100 |  40 |   0 |   0 | 0 | 0
+#  486000  |  4    | 0b | 31 | 0011 | 100 |  40 |   0 |   0 | 0 | 0
+#  496000  |  0    | 0b | 31 | 0011 |  32 |  40 |   0 |   0 | 0 | 0
+#  506000  |  1    | 0c | 41 | 0100 |  32 |  40 |   0 |   0 | 0 | 0
+#  516000  |  2    | 0c | 41 | 0100 |  32 |  40 |   0 |   0 | 0 | 0
+#  526000  |  4    | 0c | 41 | 0100 |  32 |  40 |   0 |   0 | 0 | 0
+#  536000  |  0    | 0c | 41 | 0100 |  40 |  40 |   0 |   0 | 0 | 0
+#  546000  |  1    | 0d | 60 | 0110 |  40 |  40 |   0 |   0 | 0 | 0
+#  556000  |  2    | 0d | 60 | 0110 |  40 |  40 |   0 |   0 | 0 | 0
+#  566000  |  4    | 0d | 60 | 0110 |  40 |  40 |   0 |   0 | 0 | 0
+#  576000  |  0    | 0d | 60 | 0110 | 215 |  40 |   0 |   0 | 0 | 0
+#  586000  |  1    | 0e | ff | 1111 | 215 |  40 |   0 |   0 | 0 | 0
+#  596000  |  2    | 0e | ff | 1111 | 215 |  40 |   0 |   0 | 1 | 0
+#  606000  |  5    | 0e | ff | 1111 | 215 |  40 |   0 |   0 | 1 | 0
+#  616000  |  5    | 0e | ff | 1111 | 215 |  40 |   0 |   0 | 1 | 0
+# ===========================================================================
+#   HLT reached — Simulation Complete!
+# ===========================================================================
+#   FINAL REGISTER VALUES:
+#   R0 = 215 (expected: 215 after NOT)
+#   R1 = 40 (expected: 40)
+#   R2 = 0 (expected: 0)
+#   R3 = 0 (expected: 0)
+# ---
+#   FINAL MEMORY VALUES:
+#   dmem[0] = 100 (expected: 100 — sum stored by STORE)
+#   dmem[4] = 10 (expected: 10)
+#   dmem[5] = 20 (expected: 20)
+#   dmem[6] = 30 (expected: 30)
+#   dmem[7] = 40 (expected: 40)
+# ===========================================================================
+# ** Note: $finish    : C:/intelFPGA_lite/18.1/micro8/tb_micro8.v(136)
+#    Time: 625 ns  Iteration: 0  Instance: /tb_micro8
+# 1
+# Break in Module tb_micro8 at C:/intelFPGA_lite/18.1/micro8/tb_micro8.v line 136
+run -all
+#  626000  |  5    | 0e | ff | 1111 | 215 |  40 |   0 |   0 | 1 | 0
+# ===========================================================================
+#   HLT reached — Simulation Complete!
+# ===========================================================================
+#   FINAL REGISTER VALUES:
+#   R0 = 215 (expected: 215 after NOT)
+#   R1 = 40 (expected: 40)
+#   R2 = 0 (expected: 0)
+#   R3 = 0 (expected: 0)
+# ---
+#   FINAL MEMORY VALUES:
+#   dmem[0] = 100 (expected: 100 — sum stored by STORE)
+#   dmem[4] = 10 (expected: 10)
+#   dmem[5] = 20 (expected: 20)
+#   dmem[6] = 30 (expected: 30)
+#   dmem[7] = 40 (expected: 40)
+# ===========================================================================
+# ** Note: $finish    : C:/intelFPGA_lite/18.1/micro8/tb_micro8.v(136)
+#    Time: 635 ns  Iteration: 0  Instance: /tb_micro8
+# 1
+# Break in Module tb_micro8 at C:/intelFPGA_lite/18.1/micro8/tb_micro8.v line 136
+restart -f
+# Closing VCD file "dump.vcd"
+run -continue
+# GetModuleFileName: The specified module could not be found.
+# 
+# 
+# ===========================================================================
+#   MICRO8 Simulation Start
+#   Benchmark: Sum of MEM[4..7] = 10+20+30+40 = 100
+# ===========================================================================
+#  Time  | State | PC | IR | Op   | R0  | R1  | R2  | R3  | Z | C
+# ---------------------------------------------------------------------------
+#  6000  |  0    | 00 | 00 | 0000 |   0 |   0 |   0 |   0 | 1 | 0
+#  16000  |  0    | 00 | 00 | 0000 |   0 |   0 |   0 |   0 | 1 | 0
+#  26000  |  1    | 01 | b0 | 1011 |   0 |   0 |   0 |   0 | 1 | 0
+#  36000  |  2    | 01 | b0 | 1011 |   0 |   0 |   0 |   0 | 1 | 0
+#  46000  |  4    | 01 | b0 | 1011 |   0 |   0 |   0 |   0 | 1 | 0
+#  56000  |  0    | 01 | b0 | 1011 |   0 |   0 |   0 |   0 | 1 | 0
+#  66000  |  1    | 02 | 94 | 1001 |   0 |   0 |   0 |   0 | 1 | 0
+#  76000  |  2    | 02 | 94 | 1001 |   0 |   0 |   0 |   0 | 1 | 0
+#  86000  |  3    | 02 | 94 | 1001 |   0 |   0 |   0 |   0 | 1 | 0
+#  96000  |  4    | 02 | 94 | 1001 |   0 |   0 |   0 |   0 | 1 | 0
+#  106000  |  0    | 02 | 94 | 1001 |   0 |  10 |   0 |   0 | 1 | 0
+#  116000  |  1    | 03 | 11 | 0001 |   0 |  10 |   0 |   0 | 1 | 0
+#  126000  |  2    | 03 | 11 | 0001 |   0 |  10 |   0 |   0 | 0 | 0
+#  136000  |  4    | 03 | 11 | 0001 |   0 |  10 |   0 |   0 | 0 | 0
+#  146000  |  0    | 03 | 11 | 0001 |  10 |  10 |   0 |   0 | 0 | 0
+#  156000  |  1    | 04 | 95 | 1001 |  10 |  10 |   0 |   0 | 0 | 0
+#  166000  |  2    | 04 | 95 | 1001 |  10 |  10 |   0 |   0 | 1 | 0
+#  176000  |  3    | 04 | 95 | 1001 |  10 |  10 |   0 |   0 | 1 | 0
+#  186000  |  4    | 04 | 95 | 1001 |  10 |  10 |   0 |   0 | 1 | 0
+#  196000  |  0    | 04 | 95 | 1001 |  10 |  20 |   0 |   0 | 1 | 0
+#  206000  |  1    | 05 | 11 | 0001 |  10 |  20 |   0 |   0 | 1 | 0
+#  216000  |  2    | 05 | 11 | 0001 |  10 |  20 |   0 |   0 | 0 | 0
+#  226000  |  4    | 05 | 11 | 0001 |  10 |  20 |   0 |   0 | 0 | 0
+#  236000  |  0    | 05 | 11 | 0001 |  30 |  20 |   0 |   0 | 0 | 0
+#  246000  |  1    | 06 | 96 | 1001 |  30 |  20 |   0 |   0 | 0 | 0
+#  256000  |  2    | 06 | 96 | 1001 |  30 |  20 |   0 |   0 | 1 | 0
+#  266000  |  3    | 06 | 96 | 1001 |  30 |  20 |   0 |   0 | 1 | 0
+#  276000  |  4    | 06 | 96 | 1001 |  30 |  20 |   0 |   0 | 1 | 0
+#  286000  |  0    | 06 | 96 | 1001 |  30 |  30 |   0 |   0 | 1 | 0
+#  296000  |  1    | 07 | 11 | 0001 |  30 |  30 |   0 |   0 | 1 | 0
+#  306000  |  2    | 07 | 11 | 0001 |  30 |  30 |   0 |   0 | 0 | 0
+#  316000  |  4    | 07 | 11 | 0001 |  30 |  30 |   0 |   0 | 0 | 0
+#  326000  |  0    | 07 | 11 | 0001 |  60 |  30 |   0 |   0 | 0 | 0
+#  336000  |  1    | 08 | 97 | 1001 |  60 |  30 |   0 |   0 | 0 | 0
+#  346000  |  2    | 08 | 97 | 1001 |  60 |  30 |   0 |   0 | 1 | 0
+#  356000  |  3    | 08 | 97 | 1001 |  60 |  30 |   0 |   0 | 1 | 0
+#  366000  |  4    | 08 | 97 | 1001 |  60 |  30 |   0 |   0 | 1 | 0
+#  376000  |  0    | 08 | 97 | 1001 |  60 |  40 |   0 |   0 | 1 | 0
+#  386000  |  1    | 09 | 11 | 0001 |  60 |  40 |   0 |   0 | 1 | 0
+#  396000  |  2    | 09 | 11 | 0001 |  60 |  40 |   0 |   0 | 0 | 0
+#  406000  |  4    | 09 | 11 | 0001 |  60 |  40 |   0 |   0 | 0 | 0
+#  416000  |  0    | 09 | 11 | 0001 | 100 |  40 |   0 |   0 | 0 | 0
+#  426000  |  1    | 0a | a0 | 1010 | 100 |  40 |   0 |   0 | 0 | 0
+#  436000  |  2    | 0a | a0 | 1010 | 100 |  40 |   0 |   0 | 1 | 0
+#  446000  |  3    | 0a | a0 | 1010 | 100 |  40 |   0 |   0 | 1 | 0
+#  456000  |  0    | 0a | a0 | 1010 | 100 |  40 |   0 |   0 | 1 | 0
+#  466000  |  1    | 0b | 31 | 0011 | 100 |  40 |   0 |   0 | 1 | 0
+#  476000  |  2    | 0b | 31 | 0011 | 100 |  40 |   0 |   0 | 0 | 0
+#  486000  |  4    | 0b | 31 | 0011 | 100 |  40 |   0 |   0 | 0 | 0
+#  496000  |  0    | 0b | 31 | 0011 |  32 |  40 |   0 |   0 | 0 | 0
+#  506000  |  1    | 0c | 41 | 0100 |  32 |  40 |   0 |   0 | 0 | 0
+#  516000  |  2    | 0c | 41 | 0100 |  32 |  40 |   0 |   0 | 0 | 0
+#  526000  |  4    | 0c | 41 | 0100 |  32 |  40 |   0 |   0 | 0 | 0
+#  536000  |  0    | 0c | 41 | 0100 |  40 |  40 |   0 |   0 | 0 | 0
+#  546000  |  1    | 0d | 60 | 0110 |  40 |  40 |   0 |   0 | 0 | 0
+#  556000  |  2    | 0d | 60 | 0110 |  40 |  40 |   0 |   0 | 0 | 0
+#  566000  |  4    | 0d | 60 | 0110 |  40 |  40 |   0 |   0 | 0 | 0
+#  576000  |  0    | 0d | 60 | 0110 | 215 |  40 |   0 |   0 | 0 | 0
+#  586000  |  1    | 0e | ff | 1111 | 215 |  40 |   0 |   0 | 0 | 0
+#  596000  |  2    | 0e | ff | 1111 | 215 |  40 |   0 |   0 | 1 | 0
+#  606000  |  5    | 0e | ff | 1111 | 215 |  40 |   0 |   0 | 1 | 0
+#  616000  |  5    | 0e | ff | 1111 | 215 |  40 |   0 |   0 | 1 | 0
+# ===========================================================================
+#   HLT reached — Simulation Complete!
+# ===========================================================================
+#   FINAL REGISTER VALUES:
+#   R0 = 215 (expected: 215 after NOT)
+#   R1 = 40 (expected: 40)
+#   R2 = 0 (expected: 0)
+#   R3 = 0 (expected: 0)
+# ---
+#   FINAL MEMORY VALUES:
+#   dmem[0] = 100 (expected: 100 — sum stored by STORE)
+#   dmem[4] = 10 (expected: 10)
+#   dmem[5] = 20 (expected: 20)
+#   dmem[6] = 30 (expected: 30)
+#   dmem[7] = 40 (expected: 40)
+# ===========================================================================
+# ** Note: $finish    : C:/intelFPGA_lite/18.1/micro8/tb_micro8.v(136)
+#    Time: 625 ns  Iteration: 0  Instance: /tb_micro8
+# 1
+# Break in Module tb_micro8 at C:/intelFPGA_lite/18.1/micro8/tb_micro8.v line 136
+# WARNING: No extended dataflow license exists

@@ -1,0 +1,1804 @@
+|micro8
+clk => clk.IN2
+rst => rst.IN2
+
+
+|micro8|control_unit:CU
+clk => state~1.DATAIN
+rst => state~3.DATAIN
+opcode[0] => Decoder0.IN3
+opcode[0] => Mux0.IN17
+opcode[0] => Equal0.IN1
+opcode[1] => Decoder0.IN2
+opcode[1] => Mux0.IN16
+opcode[1] => Equal0.IN3
+opcode[2] => Decoder0.IN1
+opcode[2] => Mux0.IN15
+opcode[2] => Equal0.IN2
+opcode[3] => Decoder0.IN0
+opcode[3] => Mux0.IN14
+opcode[3] => Equal0.IN0
+zero => Mux0.IN18
+carry => Mux0.IN19
+ir_write <= ir_write.DB_MAX_OUTPUT_PORT_TYPE
+pc_write <= Selector3.DB_MAX_OUTPUT_PORT_TYPE
+pc_branch <= pc_branch.DB_MAX_OUTPUT_PORT_TYPE
+reg_write <= reg_write.DB_MAX_OUTPUT_PORT_TYPE
+mem_read <= mem_read.DB_MAX_OUTPUT_PORT_TYPE
+mem_write <= mem_write.DB_MAX_OUTPUT_PORT_TYPE
+mem_to_reg <= mem_to_reg.DB_MAX_OUTPUT_PORT_TYPE
+alu_src_b <= alu_src_b.DB_MAX_OUTPUT_PORT_TYPE
+halt <= halt.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP
+clk => clk.IN2
+rst => rst.IN1
+ir_write => IR.OUTPUTSELECT
+ir_write => IR.OUTPUTSELECT
+ir_write => IR.OUTPUTSELECT
+ir_write => IR.OUTPUTSELECT
+ir_write => IR.OUTPUTSELECT
+ir_write => IR.OUTPUTSELECT
+ir_write => IR.OUTPUTSELECT
+ir_write => IR.OUTPUTSELECT
+pc_write => PC.OUTPUTSELECT
+pc_write => PC.OUTPUTSELECT
+pc_write => PC.OUTPUTSELECT
+pc_write => PC.OUTPUTSELECT
+pc_write => PC.OUTPUTSELECT
+pc_write => PC.OUTPUTSELECT
+pc_write => PC.OUTPUTSELECT
+pc_write => PC.OUTPUTSELECT
+pc_branch => PC.OUTPUTSELECT
+pc_branch => PC.OUTPUTSELECT
+pc_branch => PC.OUTPUTSELECT
+pc_branch => PC.OUTPUTSELECT
+pc_branch => PC.OUTPUTSELECT
+pc_branch => PC.OUTPUTSELECT
+pc_branch => PC.OUTPUTSELECT
+pc_branch => PC.OUTPUTSELECT
+reg_write => reg_write.IN1
+mem_read => ~NO_FANOUT~
+mem_write => mem_write.IN1
+mem_to_reg => wb_data.OUTPUTSELECT
+mem_to_reg => wb_data.OUTPUTSELECT
+mem_to_reg => wb_data.OUTPUTSELECT
+mem_to_reg => wb_data.OUTPUTSELECT
+mem_to_reg => wb_data.OUTPUTSELECT
+mem_to_reg => wb_data.OUTPUTSELECT
+mem_to_reg => wb_data.OUTPUTSELECT
+mem_to_reg => wb_data.OUTPUTSELECT
+alu_src_b => alu_b.OUTPUTSELECT
+alu_src_b => alu_b.OUTPUTSELECT
+alu_src_b => alu_b.OUTPUTSELECT
+alu_src_b => alu_b.OUTPUTSELECT
+alu_src_b => alu_b.OUTPUTSELECT
+alu_src_b => alu_b.OUTPUTSELECT
+alu_src_b => alu_b.OUTPUTSELECT
+alu_src_b => alu_b.OUTPUTSELECT
+opcode[0] <= op[0].DB_MAX_OUTPUT_PORT_TYPE
+opcode[1] <= op[1].DB_MAX_OUTPUT_PORT_TYPE
+opcode[2] <= op[2].DB_MAX_OUTPUT_PORT_TYPE
+opcode[3] <= op[3].DB_MAX_OUTPUT_PORT_TYPE
+zero <= zero_reg.DB_MAX_OUTPUT_PORT_TYPE
+carry <= carry_reg.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|imem:IMEM
+addr[0] => mem.RADDR
+addr[1] => mem.RADDR1
+addr[2] => mem.RADDR2
+addr[3] => mem.RADDR3
+addr[4] => mem.RADDR4
+addr[5] => mem.RADDR5
+addr[6] => mem.RADDR6
+addr[7] => mem.RADDR7
+data[0] <= mem.DATAOUT
+data[1] <= mem.DATAOUT1
+data[2] <= mem.DATAOUT2
+data[3] <= mem.DATAOUT3
+data[4] <= mem.DATAOUT4
+data[5] <= mem.DATAOUT5
+data[6] <= mem.DATAOUT6
+data[7] <= mem.DATAOUT7
+
+
+|micro8|datapath:DP|regfile:REGFILE
+clk => R3[0].CLK
+clk => R3[1].CLK
+clk => R3[2].CLK
+clk => R3[3].CLK
+clk => R3[4].CLK
+clk => R3[5].CLK
+clk => R3[6].CLK
+clk => R3[7].CLK
+clk => R2[0].CLK
+clk => R2[1].CLK
+clk => R2[2].CLK
+clk => R2[3].CLK
+clk => R2[4].CLK
+clk => R2[5].CLK
+clk => R2[6].CLK
+clk => R2[7].CLK
+clk => R1[0].CLK
+clk => R1[1].CLK
+clk => R1[2].CLK
+clk => R1[3].CLK
+clk => R1[4].CLK
+clk => R1[5].CLK
+clk => R1[6].CLK
+clk => R1[7].CLK
+clk => R0[0].CLK
+clk => R0[1].CLK
+clk => R0[2].CLK
+clk => R0[3].CLK
+clk => R0[4].CLK
+clk => R0[5].CLK
+clk => R0[6].CLK
+clk => R0[7].CLK
+rst => R0.OUTPUTSELECT
+rst => R0.OUTPUTSELECT
+rst => R0.OUTPUTSELECT
+rst => R0.OUTPUTSELECT
+rst => R0.OUTPUTSELECT
+rst => R0.OUTPUTSELECT
+rst => R0.OUTPUTSELECT
+rst => R0.OUTPUTSELECT
+rst => R1.OUTPUTSELECT
+rst => R1.OUTPUTSELECT
+rst => R1.OUTPUTSELECT
+rst => R1.OUTPUTSELECT
+rst => R1.OUTPUTSELECT
+rst => R1.OUTPUTSELECT
+rst => R1.OUTPUTSELECT
+rst => R1.OUTPUTSELECT
+rst => R2.OUTPUTSELECT
+rst => R2.OUTPUTSELECT
+rst => R2.OUTPUTSELECT
+rst => R2.OUTPUTSELECT
+rst => R2.OUTPUTSELECT
+rst => R2.OUTPUTSELECT
+rst => R2.OUTPUTSELECT
+rst => R2.OUTPUTSELECT
+rst => R3.OUTPUTSELECT
+rst => R3.OUTPUTSELECT
+rst => R3.OUTPUTSELECT
+rst => R3.OUTPUTSELECT
+rst => R3.OUTPUTSELECT
+rst => R3.OUTPUTSELECT
+rst => R3.OUTPUTSELECT
+rst => R3.OUTPUTSELECT
+we => R3.OUTPUTSELECT
+we => R3.OUTPUTSELECT
+we => R3.OUTPUTSELECT
+we => R3.OUTPUTSELECT
+we => R3.OUTPUTSELECT
+we => R3.OUTPUTSELECT
+we => R3.OUTPUTSELECT
+we => R3.OUTPUTSELECT
+we => R2.OUTPUTSELECT
+we => R2.OUTPUTSELECT
+we => R2.OUTPUTSELECT
+we => R2.OUTPUTSELECT
+we => R2.OUTPUTSELECT
+we => R2.OUTPUTSELECT
+we => R2.OUTPUTSELECT
+we => R2.OUTPUTSELECT
+we => R1.OUTPUTSELECT
+we => R1.OUTPUTSELECT
+we => R1.OUTPUTSELECT
+we => R1.OUTPUTSELECT
+we => R1.OUTPUTSELECT
+we => R1.OUTPUTSELECT
+we => R1.OUTPUTSELECT
+we => R1.OUTPUTSELECT
+we => R0.OUTPUTSELECT
+we => R0.OUTPUTSELECT
+we => R0.OUTPUTSELECT
+we => R0.OUTPUTSELECT
+we => R0.OUTPUTSELECT
+we => R0.OUTPUTSELECT
+we => R0.OUTPUTSELECT
+we => R0.OUTPUTSELECT
+rd_addr[0] => Decoder0.IN1
+rd_addr[0] => Mux0.IN1
+rd_addr[0] => Mux1.IN1
+rd_addr[0] => Mux2.IN1
+rd_addr[0] => Mux3.IN1
+rd_addr[0] => Mux4.IN1
+rd_addr[0] => Mux5.IN1
+rd_addr[0] => Mux6.IN1
+rd_addr[0] => Mux7.IN1
+rd_addr[1] => Decoder0.IN0
+rd_addr[1] => Mux0.IN0
+rd_addr[1] => Mux1.IN0
+rd_addr[1] => Mux2.IN0
+rd_addr[1] => Mux3.IN0
+rd_addr[1] => Mux4.IN0
+rd_addr[1] => Mux5.IN0
+rd_addr[1] => Mux6.IN0
+rd_addr[1] => Mux7.IN0
+rs_addr[0] => Mux8.IN1
+rs_addr[0] => Mux9.IN1
+rs_addr[0] => Mux10.IN1
+rs_addr[0] => Mux11.IN1
+rs_addr[0] => Mux12.IN1
+rs_addr[0] => Mux13.IN1
+rs_addr[0] => Mux14.IN1
+rs_addr[0] => Mux15.IN1
+rs_addr[1] => Mux8.IN0
+rs_addr[1] => Mux9.IN0
+rs_addr[1] => Mux10.IN0
+rs_addr[1] => Mux11.IN0
+rs_addr[1] => Mux12.IN0
+rs_addr[1] => Mux13.IN0
+rs_addr[1] => Mux14.IN0
+rs_addr[1] => Mux15.IN0
+wd[0] => R3.DATAB
+wd[0] => R2.DATAB
+wd[0] => R1.DATAB
+wd[0] => R0.DATAB
+wd[1] => R3.DATAB
+wd[1] => R2.DATAB
+wd[1] => R1.DATAB
+wd[1] => R0.DATAB
+wd[2] => R3.DATAB
+wd[2] => R2.DATAB
+wd[2] => R1.DATAB
+wd[2] => R0.DATAB
+wd[3] => R3.DATAB
+wd[3] => R2.DATAB
+wd[3] => R1.DATAB
+wd[3] => R0.DATAB
+wd[4] => R3.DATAB
+wd[4] => R2.DATAB
+wd[4] => R1.DATAB
+wd[4] => R0.DATAB
+wd[5] => R3.DATAB
+wd[5] => R2.DATAB
+wd[5] => R1.DATAB
+wd[5] => R0.DATAB
+wd[6] => R3.DATAB
+wd[6] => R2.DATAB
+wd[6] => R1.DATAB
+wd[6] => R0.DATAB
+wd[7] => R3.DATAB
+wd[7] => R2.DATAB
+wd[7] => R1.DATAB
+wd[7] => R0.DATAB
+rd_data[0] <= Mux7.DB_MAX_OUTPUT_PORT_TYPE
+rd_data[1] <= Mux6.DB_MAX_OUTPUT_PORT_TYPE
+rd_data[2] <= Mux5.DB_MAX_OUTPUT_PORT_TYPE
+rd_data[3] <= Mux4.DB_MAX_OUTPUT_PORT_TYPE
+rd_data[4] <= Mux3.DB_MAX_OUTPUT_PORT_TYPE
+rd_data[5] <= Mux2.DB_MAX_OUTPUT_PORT_TYPE
+rd_data[6] <= Mux1.DB_MAX_OUTPUT_PORT_TYPE
+rd_data[7] <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
+rs_data[0] <= Mux15.DB_MAX_OUTPUT_PORT_TYPE
+rs_data[1] <= Mux14.DB_MAX_OUTPUT_PORT_TYPE
+rs_data[2] <= Mux13.DB_MAX_OUTPUT_PORT_TYPE
+rs_data[3] <= Mux12.DB_MAX_OUTPUT_PORT_TYPE
+rs_data[4] <= Mux11.DB_MAX_OUTPUT_PORT_TYPE
+rs_data[5] <= Mux10.DB_MAX_OUTPUT_PORT_TYPE
+rs_data[6] <= Mux9.DB_MAX_OUTPUT_PORT_TYPE
+rs_data[7] <= Mux8.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU
+a[0] => a[0].IN8
+a[1] => a[1].IN8
+a[2] => a[2].IN8
+a[3] => a[3].IN8
+a[4] => a[4].IN8
+a[5] => a[5].IN8
+a[6] => a[6].IN8
+a[7] => a[7].IN8
+b[0] => b[0].IN5
+b[1] => b[1].IN5
+b[2] => b[2].IN5
+b[3] => b[3].IN5
+b[4] => b[4].IN5
+b[5] => b[5].IN5
+b[6] => b[6].IN5
+b[7] => b[7].IN5
+opcode[0] => Mux0.IN11
+opcode[0] => Mux1.IN11
+opcode[0] => Mux2.IN11
+opcode[0] => Mux3.IN11
+opcode[0] => Mux4.IN11
+opcode[0] => Mux5.IN11
+opcode[0] => Mux6.IN11
+opcode[0] => Mux7.IN11
+opcode[0] => Mux8.IN15
+opcode[1] => Mux0.IN10
+opcode[1] => Mux1.IN10
+opcode[1] => Mux2.IN10
+opcode[1] => Mux3.IN10
+opcode[1] => Mux4.IN10
+opcode[1] => Mux5.IN10
+opcode[1] => Mux6.IN10
+opcode[1] => Mux7.IN10
+opcode[1] => Mux8.IN14
+opcode[2] => Mux0.IN9
+opcode[2] => Mux1.IN9
+opcode[2] => Mux2.IN9
+opcode[2] => Mux3.IN9
+opcode[2] => Mux4.IN9
+opcode[2] => Mux5.IN9
+opcode[2] => Mux6.IN9
+opcode[2] => Mux7.IN9
+opcode[2] => Mux8.IN13
+opcode[3] => Mux0.IN8
+opcode[3] => Mux1.IN8
+opcode[3] => Mux2.IN8
+opcode[3] => Mux3.IN8
+opcode[3] => Mux4.IN8
+opcode[3] => Mux5.IN8
+opcode[3] => Mux6.IN8
+opcode[3] => Mux7.IN8
+opcode[3] => Mux8.IN12
+result[0] <= Mux7.DB_MAX_OUTPUT_PORT_TYPE
+result[1] <= Mux6.DB_MAX_OUTPUT_PORT_TYPE
+result[2] <= Mux5.DB_MAX_OUTPUT_PORT_TYPE
+result[3] <= Mux4.DB_MAX_OUTPUT_PORT_TYPE
+result[4] <= Mux3.DB_MAX_OUTPUT_PORT_TYPE
+result[5] <= Mux2.DB_MAX_OUTPUT_PORT_TYPE
+result[6] <= Mux1.DB_MAX_OUTPUT_PORT_TYPE
+result[7] <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
+zero <= zero.DB_MAX_OUTPUT_PORT_TYPE
+carry <= Mux8.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA0
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA0|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA0|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA0|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA0|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA0|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA0|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA0|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA1
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA1|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA1|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA1|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA1|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA1|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA1|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA1|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA2
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA2|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA2|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA2|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA2|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA2|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA2|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA2|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA3
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA3|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA3|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA3|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA3|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA3|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA3|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA3|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA4
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA4|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA4|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA4|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA4|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA4|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA4|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA4|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA5
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA5|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA5|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA5|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA5|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA5|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA5|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA5|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA6
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA6|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA6|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA6|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA6|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA6|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA6|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA6|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA7
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA7|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA7|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA7|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA7|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA7|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA7|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|ripple_adder_8:ADDER|full_adder:FA7|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+diff[0] <= ripple_adder_8:ADDER.sum
+diff[1] <= ripple_adder_8:ADDER.sum
+diff[2] <= ripple_adder_8:ADDER.sum
+diff[3] <= ripple_adder_8:ADDER.sum
+diff[4] <= ripple_adder_8:ADDER.sum
+diff[5] <= ripple_adder_8:ADDER.sum
+diff[6] <= ripple_adder_8:ADDER.sum
+diff[7] <= ripple_adder_8:ADDER.sum
+borrow <= ripple_adder_8:ADDER.cout
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|my_not8:NOT_B
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+y[0] <= my_not:N0.y
+y[1] <= my_not:N1.y
+y[2] <= my_not:N2.y
+y[3] <= my_not:N3.y
+y[4] <= my_not:N4.y
+y[5] <= my_not:N5.y
+y[6] <= my_not:N6.y
+y[7] <= my_not:N7.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|my_not8:NOT_B|my_not:N0
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|my_not8:NOT_B|my_not:N1
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|my_not8:NOT_B|my_not:N2
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|my_not8:NOT_B|my_not:N3
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|my_not8:NOT_B|my_not:N4
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|my_not8:NOT_B|my_not:N5
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|my_not8:NOT_B|my_not:N6
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|my_not8:NOT_B|my_not:N7
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA0
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA0|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA0|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA0|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA0|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA0|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA0|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA0|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA1
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA1|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA1|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA1|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA1|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA1|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA1|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA1|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA2
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA2|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA2|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA2|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA2|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA2|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA2|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA2|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA3
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA3|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA3|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA3|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA3|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA3|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA3|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA3|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA4
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA4|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA4|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA4|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA4|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA4|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA4|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA4|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA5
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA5|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA5|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA5|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA5|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA5|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA5|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA5|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA6
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA6|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA6|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA6|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA6|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA6|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA6|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA6|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA7
+a => a.IN1
+b => b.IN1
+cin => cin.IN1
+sum <= half_adder:HA1.sum
+cout <= my_or:OR0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA7|half_adder:HA0
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA7|half_adder:HA0|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA7|half_adder:HA0|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA7|half_adder:HA1
+a => a.IN2
+b => b.IN2
+sum <= my_xor:XOR0.y
+carry <= my_and:AND0.y
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA7|half_adder:HA1|my_xor:XOR0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA7|half_adder:HA1|my_and:AND0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|subtractor_8:SUBTR|ripple_adder_8:ADDER|full_adder:FA7|my_or:OR0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_and8:AND8
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+y[0] <= my_and:A0.y
+y[1] <= my_and:A1.y
+y[2] <= my_and:A2.y
+y[3] <= my_and:A3.y
+y[4] <= my_and:A4.y
+y[5] <= my_and:A5.y
+y[6] <= my_and:A6.y
+y[7] <= my_and:A7.y
+
+
+|micro8|datapath:DP|alu:ALU|my_and8:AND8|my_and:A0
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_and8:AND8|my_and:A1
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_and8:AND8|my_and:A2
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_and8:AND8|my_and:A3
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_and8:AND8|my_and:A4
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_and8:AND8|my_and:A5
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_and8:AND8|my_and:A6
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_and8:AND8|my_and:A7
+a => nand_out.IN0
+b => nand_out.IN1
+y <= nand_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_or8:OR8
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+y[0] <= my_or:O0.y
+y[1] <= my_or:O1.y
+y[2] <= my_or:O2.y
+y[3] <= my_or:O3.y
+y[4] <= my_or:O4.y
+y[5] <= my_or:O5.y
+y[6] <= my_or:O6.y
+y[7] <= my_or:O7.y
+
+
+|micro8|datapath:DP|alu:ALU|my_or8:OR8|my_or:O0
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_or8:OR8|my_or:O1
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_or8:OR8|my_or:O2
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_or8:OR8|my_or:O3
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_or8:OR8|my_or:O4
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_or8:OR8|my_or:O5
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_or8:OR8|my_or:O6
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_or8:OR8|my_or:O7
+a => comb.IN0
+b => comb.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_xor8:XOR8
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+y[0] <= my_xor:X0.y
+y[1] <= my_xor:X1.y
+y[2] <= my_xor:X2.y
+y[3] <= my_xor:X3.y
+y[4] <= my_xor:X4.y
+y[5] <= my_xor:X5.y
+y[6] <= my_xor:X6.y
+y[7] <= my_xor:X7.y
+
+
+|micro8|datapath:DP|alu:ALU|my_xor8:XOR8|my_xor:X0
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_xor8:XOR8|my_xor:X1
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_xor8:XOR8|my_xor:X2
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_xor8:XOR8|my_xor:X3
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_xor8:XOR8|my_xor:X4
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_xor8:XOR8|my_xor:X5
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_xor8:XOR8|my_xor:X6
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_xor8:XOR8|my_xor:X7
+a => n1.IN0
+a => n2.IN1
+b => n1.IN1
+b => n3.IN1
+y <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_not8:NOT8
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+y[0] <= my_not:N0.y
+y[1] <= my_not:N1.y
+y[2] <= my_not:N2.y
+y[3] <= my_not:N3.y
+y[4] <= my_not:N4.y
+y[5] <= my_not:N5.y
+y[6] <= my_not:N6.y
+y[7] <= my_not:N7.y
+
+
+|micro8|datapath:DP|alu:ALU|my_not8:NOT8|my_not:N0
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_not8:NOT8|my_not:N1
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_not8:NOT8|my_not:N2
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_not8:NOT8|my_not:N3
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_not8:NOT8|my_not:N4
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_not8:NOT8|my_not:N5
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_not8:NOT8|my_not:N6
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|my_not8:NOT8|my_not:N7
+a => y.DATAIN
+y <= a.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|shift_left:SHL
+a[0] => y[1].DATAIN
+a[1] => y[2].DATAIN
+a[2] => y[3].DATAIN
+a[3] => y[4].DATAIN
+a[4] => y[5].DATAIN
+a[5] => y[6].DATAIN
+a[6] => y[7].DATAIN
+a[7] => carry.DATAIN
+y[0] <= <GND>
+y[1] <= a[0].DB_MAX_OUTPUT_PORT_TYPE
+y[2] <= a[1].DB_MAX_OUTPUT_PORT_TYPE
+y[3] <= a[2].DB_MAX_OUTPUT_PORT_TYPE
+y[4] <= a[3].DB_MAX_OUTPUT_PORT_TYPE
+y[5] <= a[4].DB_MAX_OUTPUT_PORT_TYPE
+y[6] <= a[5].DB_MAX_OUTPUT_PORT_TYPE
+y[7] <= a[6].DB_MAX_OUTPUT_PORT_TYPE
+carry <= a[7].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|alu:ALU|shift_right:SHR
+a[0] => carry.DATAIN
+a[1] => y[0].DATAIN
+a[2] => y[1].DATAIN
+a[3] => y[2].DATAIN
+a[4] => y[3].DATAIN
+a[5] => y[4].DATAIN
+a[6] => y[5].DATAIN
+a[7] => y[6].DATAIN
+y[0] <= a[1].DB_MAX_OUTPUT_PORT_TYPE
+y[1] <= a[2].DB_MAX_OUTPUT_PORT_TYPE
+y[2] <= a[3].DB_MAX_OUTPUT_PORT_TYPE
+y[3] <= a[4].DB_MAX_OUTPUT_PORT_TYPE
+y[4] <= a[5].DB_MAX_OUTPUT_PORT_TYPE
+y[5] <= a[6].DB_MAX_OUTPUT_PORT_TYPE
+y[6] <= a[7].DB_MAX_OUTPUT_PORT_TYPE
+y[7] <= <GND>
+carry <= a[0].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|micro8|datapath:DP|dmem:DMEM
+clk => mem.we_a.CLK
+clk => mem.waddr_a[7].CLK
+clk => mem.waddr_a[6].CLK
+clk => mem.waddr_a[5].CLK
+clk => mem.waddr_a[4].CLK
+clk => mem.waddr_a[3].CLK
+clk => mem.waddr_a[2].CLK
+clk => mem.waddr_a[1].CLK
+clk => mem.waddr_a[0].CLK
+clk => mem.data_a[7].CLK
+clk => mem.data_a[6].CLK
+clk => mem.data_a[5].CLK
+clk => mem.data_a[4].CLK
+clk => mem.data_a[3].CLK
+clk => mem.data_a[2].CLK
+clk => mem.data_a[1].CLK
+clk => mem.data_a[0].CLK
+clk => mem.CLK0
+we => mem.we_a.DATAIN
+we => mem.WE
+addr[0] => mem.waddr_a[0].DATAIN
+addr[0] => mem.WADDR
+addr[0] => mem.RADDR
+addr[1] => mem.waddr_a[1].DATAIN
+addr[1] => mem.WADDR1
+addr[1] => mem.RADDR1
+addr[2] => mem.waddr_a[2].DATAIN
+addr[2] => mem.WADDR2
+addr[2] => mem.RADDR2
+addr[3] => mem.waddr_a[3].DATAIN
+addr[3] => mem.WADDR3
+addr[3] => mem.RADDR3
+addr[4] => mem.waddr_a[4].DATAIN
+addr[4] => mem.WADDR4
+addr[4] => mem.RADDR4
+addr[5] => mem.waddr_a[5].DATAIN
+addr[5] => mem.WADDR5
+addr[5] => mem.RADDR5
+addr[6] => mem.waddr_a[6].DATAIN
+addr[6] => mem.WADDR6
+addr[6] => mem.RADDR6
+addr[7] => mem.waddr_a[7].DATAIN
+addr[7] => mem.WADDR7
+addr[7] => mem.RADDR7
+wd[0] => mem.data_a[0].DATAIN
+wd[0] => mem.DATAIN
+wd[1] => mem.data_a[1].DATAIN
+wd[1] => mem.DATAIN1
+wd[2] => mem.data_a[2].DATAIN
+wd[2] => mem.DATAIN2
+wd[3] => mem.data_a[3].DATAIN
+wd[3] => mem.DATAIN3
+wd[4] => mem.data_a[4].DATAIN
+wd[4] => mem.DATAIN4
+wd[5] => mem.data_a[5].DATAIN
+wd[5] => mem.DATAIN5
+wd[6] => mem.data_a[6].DATAIN
+wd[6] => mem.DATAIN6
+wd[7] => mem.data_a[7].DATAIN
+wd[7] => mem.DATAIN7
+rd[0] <= mem.DATAOUT
+rd[1] <= mem.DATAOUT1
+rd[2] <= mem.DATAOUT2
+rd[3] <= mem.DATAOUT3
+rd[4] <= mem.DATAOUT4
+rd[5] <= mem.DATAOUT5
+rd[6] <= mem.DATAOUT6
+rd[7] <= mem.DATAOUT7
+
+

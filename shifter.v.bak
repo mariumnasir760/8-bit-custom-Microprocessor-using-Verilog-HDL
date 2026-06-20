@@ -1,0 +1,137 @@
+
+// -----------------------------------------------------
+//  1-bit 2-to-1 MUX
+//  Selects between two inputs based on select signal
+//
+//  Truth Table:
+//  sel | y
+//   0  | a
+//   1  | b
+//
+//  y = (NOT sel AND a) OR (sel AND b)
+// -----------------------------------------------------
+module mux2to1 (
+    input  a,      // input when sel=0
+    input  b,      // input when sel=1
+    input  sel,    // select signal
+    output y       // output
+);
+    wire not_sel;
+    wire and0_out, and1_out;
+
+    my_not NOT0 (.a(sel),      .y(not_sel));
+    my_and AND0 (.a(not_sel),  .b(a), .y(and0_out));
+    my_and AND1 (.a(sel),      .b(b), .y(and1_out));
+    my_or  OR0  (.a(and0_out), .b(and1_out), .y(y));
+
+endmodule
+
+
+// -----------------------------------------------------
+//  8-bit Left Shift by 1
+//  Shifts all bits one position to the left
+//  LSB (bit 0) is filled with 0
+//  MSB (bit 7) is shifted out → becomes carry
+//
+//  Example:
+//  Input:  1011 0110
+//  Output: 0110 1100
+//  Carry:  1  (the old bit 7)
+//
+//  Implementation:
+//  output[7] = input[6]
+//  output[6] = input[5]
+//  ...
+//  output[1] = input[0]
+//  output[0] = 0         ← always zero (wire to GND)
+// -----------------------------------------------------
+module shift_left (
+    input  [7:0] a,
+    output [7:0] y,
+    output       carry  // bit shifted out (old MSB)
+);
+    // Simply rewire — no gates needed for wiring
+    assign y[7] = a[6];
+    assign y[6] = a[5];
+    assign y[5] = a[4];
+    assign y[4] = a[3];
+    assign y[3] = a[2];
+    assign y[2] = a[1];
+    assign y[1] = a[0];
+    assign y[0] = 1'b0;  // fill with 0
+
+    assign carry = a[7]; // old MSB is the carry out
+
+endmodule
+
+
+// -----------------------------------------------------
+//  8-bit Right Shift by 1
+//  Shifts all bits one position to the right
+//  MSB (bit 7) is filled with 0
+//  LSB (bit 0) is shifted out → becomes carry
+//
+//  Example:
+//  Input:  1011 0110
+//  Output: 0101 1011
+//  Carry:  0  (the old bit 0)
+//
+//  Implementation:
+//  output[0] = input[1]
+//  output[1] = input[2]
+//  ...
+//  output[6] = input[7]
+//  output[7] = 0         ← always zero (wire to GND)
+// -----------------------------------------------------
+module shift_right (
+    input  [7:0] a,
+    output [7:0] y,
+    output       carry  // bit shifted out (old LSB)
+);
+    assign y[0] = a[1];
+    assign y[1] = a[2];
+    assign y[2] = a[3];
+    assign y[3] = a[4];
+    assign y[4] = a[5];
+    assign y[5] = a[6];
+    assign y[6] = a[7];
+    assign y[7] = 1'b0;  // fill with 0
+
+    assign carry = a[0]; // old LSB is the carry out
+
+endmodule
+
+
+// -----------------------------------------------------
+//  8-bit Shifter Unit
+//  Combines left and right shifter
+//  dir = 0 → Shift Left
+//  dir = 1 → Shift Right
+// -----------------------------------------------------
+module shifter (
+    input  [7:0] a,
+    input        dir,    // 0 = left, 1 = right
+    output [7:0] y,
+    output       carry
+);
+    wire [7:0] shl_out, shr_out;
+    wire       shl_carry, shr_carry;
+
+    // Both shifters run in parallel
+    shift_left  SHL (.a(a), .y(shl_out), .carry(shl_carry));
+    shift_right SHR (.a(a), .y(shr_out), .carry(shr_carry));
+
+    // MUX selects which result to output based on dir
+    mux2to1 MUX0 (.a(shl_out[0]), .b(shr_out[0]), .sel(dir), .y(y[0]));
+    mux2to1 MUX1 (.a(shl_out[1]), .b(shr_out[1]), .sel(dir), .y(y[1]));
+    mux2to1 MUX2 (.a(shl_out[2]), .b(shr_out[2]), .sel(dir), .y(y[2]));
+    mux2to1 MUX3 (.a(shl_out[3]), .b(shr_out[3]), .sel(dir), .y(y[3]));
+    mux2to1 MUX4 (.a(shl_out[4]), .b(shr_out[4]), .sel(dir), .y(y[4]));
+    mux2to1 MUX5 (.a(shl_out[5]), .b(shr_out[5]), .sel(dir), .y(y[5]));
+    mux2to1 MUX6 (.a(shl_out[6]), .b(shr_out[6]), .sel(dir), .y(y[6]));
+    mux2to1 MUX7 (.a(shl_out[7]), .b(shr_out[7]), .sel(dir), .y(y[7]));
+
+    // MUX selects which carry to output
+    mux2to1 MUX_C (.a(shl_carry), .b(shr_carry), .sel(dir), .y(carry));
+
+endmodule

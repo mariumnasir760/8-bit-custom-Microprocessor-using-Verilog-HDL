@@ -1,0 +1,148 @@
+// -----------------------------------------------------
+//  Half Adder
+//  Adds two 1-bit numbers
+//
+//  Truth Table:
+//  A | B | Sum | Carry
+//  0 | 0 |  0  |   0
+//  0 | 1 |  1  |   0
+//  1 | 0 |  1  |   0
+//  1 | 1 |  0  |   1
+//
+//  Sum   = XOR(A, B)
+//  Carry = AND(A, B)
+// -----------------------------------------------------
+module half_adder (
+    input  a,
+    input  b,
+    output sum,
+    output carry
+);
+    my_xor XOR0 (.a(a),   .b(b), .y(sum));
+    my_and AND0 (.a(a),   .b(b), .y(carry));
+endmodule
+
+
+// -----------------------------------------------------
+//  Full Adder
+//  Adds two 1-bit numbers + carry-in
+//
+//  Truth Table:
+//  A | B | Cin | Sum | Cout
+//  0 | 0 |  0  |  0  |  0
+//  0 | 0 |  1  |  1  |  0
+//  0 | 1 |  0  |  1  |  0
+//  0 | 1 |  1  |  0  |  1
+//  1 | 0 |  0  |  1  |  0
+//  1 | 0 |  1  |  0  |  1
+//  1 | 1 |  0  |  0  |  1
+//  1 | 1 |  1  |  1  |  1
+//
+//  Built from 2 Half Adders + 1 OR gate:
+//
+//   A, B ──► Half Adder 1 ──► sum1, carry1
+//   sum1, Cin ──► Half Adder 2 ──► Sum, carry2
+//   carry1, carry2 ──► OR ──► Cout
+// -----------------------------------------------------
+module full_adder (
+    input  a,
+    input  b,
+    input  cin,
+    output sum,
+    output cout
+);
+    wire sum1, carry1, carry2;
+
+    // First half adder: A + B
+    half_adder HA0 (
+        .a     (a),
+        .b     (b),
+        .sum   (sum1),
+        .carry (carry1)
+    );
+
+    // Second half adder: sum1 + Cin
+    half_adder HA1 (
+        .a     (sum1),
+        .b     (cin),
+        .sum   (sum),
+        .carry (carry2)
+    );
+
+    // Final carry out = carry1 OR carry2
+    my_or OR0 (
+        .a (carry1),
+        .b (carry2),
+        .y (cout)
+    );
+
+endmodule
+
+
+// -----------------------------------------------------
+//  8-bit Ripple Carry Adder
+//  Chains 8 Full Adders together
+//  Carry "ripples" from bit 0 up to bit 7
+//
+//  Structure:
+//  cin ──► FA[0] ──► FA[1] ──► FA[2] ──► ... ──► FA[7] ──► cout
+//           ↑         ↑         ↑                   ↑
+//          A[0]      A[1]      A[2]               A[7]
+//          B[0]      B[1]      B[2]               B[7]
+// -----------------------------------------------------
+module ripple_adder_8 (
+    input  [7:0] a,
+    input  [7:0] b,
+    input        cin,
+    output [7:0] sum,
+    output       cout
+);
+    wire [7:0] carry; // carry between each full adder
+
+    // Bit 0 — LSB
+    full_adder FA0 (.a(a[0]), .b(b[0]), .cin(cin),      .sum(sum[0]), .cout(carry[0]));
+    full_adder FA1 (.a(a[1]), .b(b[1]), .cin(carry[0]), .sum(sum[1]), .cout(carry[1]));
+    full_adder FA2 (.a(a[2]), .b(b[2]), .cin(carry[1]), .sum(sum[2]), .cout(carry[2]));
+    full_adder FA3 (.a(a[3]), .b(b[3]), .cin(carry[2]), .sum(sum[3]), .cout(carry[3]));
+    full_adder FA4 (.a(a[4]), .b(b[4]), .cin(carry[3]), .sum(sum[4]), .cout(carry[4]));
+    full_adder FA5 (.a(a[5]), .b(b[5]), .cin(carry[4]), .sum(sum[5]), .cout(carry[5]));
+    full_adder FA6 (.a(a[6]), .b(b[6]), .cin(carry[5]), .sum(sum[6]), .cout(carry[6]));
+    // Bit 7 — MSB
+    full_adder FA7 (.a(a[7]), .b(b[7]), .cin(carry[6]), .sum(sum[7]), .cout(cout));
+
+endmodule
+
+
+// -----------------------------------------------------
+//  8-bit Subtractor
+//  Uses 2's complement trick:
+//  A - B = A + (~B) + 1
+//
+//  Step 1: Invert all bits of B  (NOT gate = 1's complement)
+//  Step 2: Feed cin=1 into adder (adds 1 = 2's complement)
+//  Step 3: Result = A + (~B + 1) = A - B
+// -----------------------------------------------------
+module subtractor_8 (
+    input  [7:0] a,
+    input  [7:0] b,
+    output [7:0] diff,
+    output       borrow
+);
+    wire [7:0] b_inv; // bitwise NOT of B
+
+    // Step 1: Invert B using our my_not8
+    my_not8 NOT_B (
+        .a (b),
+        .y (b_inv)
+    );
+
+    // Step 2 & 3: Add A + (~B) + 1 (cin=1 gives the +1)
+    ripple_adder_8 ADDER (
+        .a    (a),
+        .b    (b_inv),
+        .cin  (1'b1),
+        .sum  (diff),
+        .cout (borrow)
+    );
+
+endmodule

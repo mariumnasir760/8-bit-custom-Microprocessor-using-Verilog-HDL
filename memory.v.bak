@@ -1,0 +1,131 @@
+// =====================================================
+//  MICRO8 — Block 6 & 7 Combined: Memory
+//  Contains two separate modules:
+//
+//  1. imem — Instruction Memory (ROM)
+//             Stores the program instructions
+//             Read Only, Asynchronous Read
+//
+//  2. dmem — Data Memory (RAM)
+//             Stores data/numbers
+//             Read/Write, Synchronous Write
+//
+//  Both are 256 x 8-bit memory arrays
+// =====================================================
+
+
+// =====================================================
+//  MODULE 1: Instruction Memory (ROM)
+//
+//  - Stores the benchmark program
+//  - PC sends address → imem sends back instruction
+//  - Read only, no clock needed for reading
+//
+//  Benchmark Program: Sum of 4 numbers
+//  MEM[4]=10, MEM[5]=20, MEM[6]=30, MEM[7]=40
+//  Expected result = 100 stored in dmem[0]
+//
+//  Instruction Encoding:
+//  [7:4] = opcode  [3:2] = RD  [1:0] = RS/imm
+//
+//  Addr | Hex  | Instruction
+//  -----|------|----------------------
+//  0x00 | 0xB0 | MOVI R0, 0
+//  0x01 | 0x94 | LOAD R1, MEM[4]
+//  0x02 | 0x11 | ADD  R0, R1
+//  0x03 | 0x95 | LOAD R1, MEM[5]
+//  0x04 | 0x11 | ADD  R0, R1
+//  0x05 | 0x96 | LOAD R1, MEM[6]
+//  0x06 | 0x11 | ADD  R0, R1
+//  0x07 | 0x97 | LOAD R1, MEM[7]
+//  0x08 | 0x11 | ADD  R0, R1
+//  0x09 | 0xA0 | STORE R0, MEM[0]
+//  0x0A | 0x31 | AND  R0, R1
+//  0x0B | 0x41 | OR   R0, R1
+//  0x0C | 0x60 | NOT  R0
+//  0x0D | 0xFF | HLT
+// =====================================================
+module imem (
+    input  [7:0] addr,   // Address from Program Counter
+    output [7:0] data    // Instruction output to IR
+);
+
+    reg [7:0] mem [0:255];
+    integer i;
+
+    initial begin
+        // Fill everything with HLT as safety default
+        for (i = 0; i < 256; i = i + 1)
+            mem[i] = 8'hFF;
+
+        // Benchmark program instructions
+        mem[0]  = 8'hB0; // MOVI R0, 0        R0 = 0
+        mem[1]  = 8'h94; // LOAD R1, MEM[4]   R1 = 10
+        mem[2]  = 8'h11; // ADD  R0, R1       R0 = 10
+        mem[3]  = 8'h95; // LOAD R1, MEM[5]   R1 = 20
+        mem[4]  = 8'h11; // ADD  R0, R1       R0 = 30
+        mem[5]  = 8'h96; // LOAD R1, MEM[6]   R1 = 30
+        mem[6]  = 8'h11; // ADD  R0, R1       R0 = 60
+        mem[7]  = 8'h97; // LOAD R1, MEM[7]   R1 = 40
+        mem[8]  = 8'h11; // ADD  R0, R1       R0 = 100
+        mem[9]  = 8'hA0; // STORE R0, MEM[0]  MEM[0] = 100
+        mem[10] = 8'h31; // AND  R0, R1       test AND
+        mem[11] = 8'h41; // OR   R0, R1       test OR
+        mem[12] = 8'h60; // NOT  R0           test NOT
+        mem[13] = 8'hFF; // HLT               stop
+    end
+
+    // Asynchronous read — instant, no clock needed
+    assign data = mem[addr];
+
+endmodule
+
+
+// =====================================================
+//  MODULE 2: Data Memory (RAM)
+//
+//  - Stores numbers and variables
+//  - LOAD reads from it, STORE writes to it
+//  - Synchronous write (needs clock edge)
+//  - Asynchronous read (instant)
+//
+//  Preloaded values for benchmark:
+//  mem[4] = 10   mem[5] = 20
+//  mem[6] = 30   mem[7] = 40
+//
+//  After STORE runs:
+//  mem[0] = 100  (final result)
+// =====================================================
+module dmem (
+    input        clk,    // Clock
+    input        we,     // Write Enable
+    input  [7:0] addr,   // Address
+    input  [7:0] wd,     // Write Data
+    output [7:0] rd      // Read Data
+);
+
+    reg [7:0] mem [0:255];
+    integer i;
+
+    initial begin
+        // Clear all to zero
+        for (i = 0; i < 256; i = i + 1)
+            mem[i] = 8'b0;
+
+        // Preload input values for benchmark program
+        mem[4] = 8'd10;
+        mem[5] = 8'd20;
+        mem[6] = 8'd30;
+        mem[7] = 8'd40;
+    end
+
+    // Synchronous write — only on clock edge
+    always @(posedge clk) begin
+        if (we)
+            mem[addr] <= wd;
+    end
+
+    // Asynchronous read — instant
+    assign rd = mem[addr];
+
+endmodule

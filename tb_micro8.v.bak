@@ -1,0 +1,129 @@
+`timescale 1ns/1ps
+
+module tb_micro8;
+
+    // ========================================
+    //  Testbench Signals
+    // ========================================
+
+    reg clk;   // clock we generate
+    reg rst;   // reset we control
+
+    // ========================================
+    //  Clock Generation
+    //  Period = 10ns (100 MHz)
+    //  HIGH for 5ns, LOW for 5ns
+    // ========================================
+
+    initial clk = 0;
+    always #5 clk = ~clk;
+
+    // ========================================
+    //  Instantiate the Processor (DUT)
+    //  DUT = Device Under Test
+    // ========================================
+
+    micro8 DUT (
+        .clk (clk),
+        .rst (rst)
+    );
+
+    // ========================================
+    //  Waveform Dump
+    //  Creates dump.vcd file
+    //  Open this in ModelSim to see waveforms
+    // ========================================
+
+    initial begin
+        $dumpfile("dump.vcd");
+        $dumpvars(0, tb_micro8);
+    end
+
+    // ========================================
+    //  Reset Sequence
+    //  Hold reset HIGH for 2 clock cycles
+    //  then release it so processor starts
+    // ========================================
+
+    initial begin
+        rst = 1;   // assert reset
+        #20;       // wait 20ns (2 clock cycles)
+        rst = 0;   // release reset — processor starts!
+    end
+
+    // ========================================
+    //  Monitor — prints one line every time
+    //  any signal changes
+    //
+    //  Columns:
+    //  Time | State | PC | IR | Opcode | R0 | R1 | R2 | R3 | Zero | Carry
+    // ========================================
+
+    initial begin
+        $display("===========================================================================");
+        $display("  MICRO8 Simulation Start");
+        $display("  Benchmark: Sum of MEM[4..7] = 10+20+30+40 = 100");
+        $display("===========================================================================");
+        $display(" Time  | State | PC | IR | Op   | R0  | R1  | R2  | R3  | Z | C");
+        $display("---------------------------------------------------------------------------");
+    end
+
+    always @(posedge clk) begin
+        #1; // small delay so values settle
+        $display(" %4t  |  %0d    | %2h | %h | %b | %3d | %3d | %3d | %3d | %b | %b",
+            $time,
+            DUT.CU.state,
+            DUT.DP.PC,
+            DUT.DP.IR,
+            DUT.DP.op,
+            DUT.DP.REGFILE.R0,
+            DUT.DP.REGFILE.R1,
+            DUT.DP.REGFILE.R2,
+            DUT.DP.REGFILE.R3,
+            DUT.DP.zero,
+            DUT.DP.carry
+        );
+    end
+
+    // ========================================
+    //  HLT Detection
+    //  When control unit reaches HALTED state
+    //  print final results and stop simulation
+    // ========================================
+
+    always @(posedge clk) begin
+        if (DUT.CU.state == 3'd5) begin // HALTED state = 5
+            #10; // wait for last writeback to settle
+            $display("===========================================================================");
+            $display("  HLT reached — Simulation Complete!");
+            $display("===========================================================================");
+            $display("  FINAL REGISTER VALUES:");
+            $display("  R0 = %0d (expected: 215 after NOT)", DUT.DP.REGFILE.R0);
+            $display("  R1 = %0d (expected: 40)",            DUT.DP.REGFILE.R1);
+            $display("  R2 = %0d (expected: 0)",             DUT.DP.REGFILE.R2);
+            $display("  R3 = %0d (expected: 0)",             DUT.DP.REGFILE.R3);
+            $display("---");
+            $display("  FINAL MEMORY VALUES:");
+            $display("  dmem[0] = %0d (expected: 100 — sum stored by STORE)", DUT.DP.DMEM.mem[0]);
+            $display("  dmem[4] = %0d (expected: 10)",  DUT.DP.DMEM.mem[4]);
+            $display("  dmem[5] = %0d (expected: 20)",  DUT.DP.DMEM.mem[5]);
+            $display("  dmem[6] = %0d (expected: 30)",  DUT.DP.DMEM.mem[6]);
+            $display("  dmem[7] = %0d (expected: 40)",  DUT.DP.DMEM.mem[7]);
+            $display("===========================================================================");
+            $finish;
+        end
+    end
+
+    // ========================================
+    //  Timeout Safety
+    //  If HLT never happens, stop after 5000ns
+    //  Prevents infinite simulation
+    // ========================================
+
+    initial begin
+        #5000;
+        $display("TIMEOUT — simulation ran too long, check for errors");
+        $finish;
+    end
+
+endmodule

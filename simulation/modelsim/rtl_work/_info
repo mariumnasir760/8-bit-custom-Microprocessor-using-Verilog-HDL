@@ -1,0 +1,582 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/intelFPGA_lite/18.1/micro8/simulation/modelsim
+valu
+Z1 !s110 1781114393
+!i10b 1
+!s100 hX1@kQX5g]:DE1iiW7cOX2
+IUXL_FC9cMO6id03]o93WF2
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+R0
+Z3 w1781107386
+8C:/intelFPGA_lite/18.1/micro8/Alu.v
+FC:/intelFPGA_lite/18.1/micro8/Alu.v
+L0 2
+Z4 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z5 !s108 1781114393.000000
+!s107 C:/intelFPGA_lite/18.1/micro8/Alu.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/intelFPGA_lite/18.1/micro8|C:/intelFPGA_lite/18.1/micro8/Alu.v|
+!i113 1
+Z6 o-vlog01compat -work work
+Z7 !s92 -vlog01compat -work work +incdir+C:/intelFPGA_lite/18.1/micro8
+Z8 tCvgOpt 0
+vcontrol_unit
+Z9 !s110 1781114394
+!i10b 1
+!s100 SA5N[aDP66Q4C^582n[jG1
+IGobzAcBSl?]n2j[<JUYDz2
+R2
+R0
+R3
+8C:/intelFPGA_lite/18.1/micro8/control_unit.v
+FC:/intelFPGA_lite/18.1/micro8/control_unit.v
+L0 3
+R4
+r1
+!s85 0
+31
+Z10 !s108 1781114394.000000
+!s107 C:/intelFPGA_lite/18.1/micro8/control_unit.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/intelFPGA_lite/18.1/micro8|C:/intelFPGA_lite/18.1/micro8/control_unit.v|
+!i113 1
+R6
+R7
+R8
+vdatapath
+R9
+!i10b 1
+!s100 OdoJe_:fLMhl_]0fHMb2:3
+I[4`42d8:f@om;22Y9Ajg<2
+R2
+R0
+R3
+8C:/intelFPGA_lite/18.1/micro8/datapath.v
+FC:/intelFPGA_lite/18.1/micro8/datapath.v
+L0 1
+R4
+r1
+!s85 0
+31
+R10
+!s107 C:/intelFPGA_lite/18.1/micro8/datapath.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/intelFPGA_lite/18.1/micro8|C:/intelFPGA_lite/18.1/micro8/datapath.v|
+!i113 1
+R6
+R7
+R8
+vdmem
+R1
+!i10b 1
+!s100 @`5Y`OPN=_Gg:=YCb@Y<B1
+I>hR94T>j@`U9M:;:UNeR:3
+R2
+R0
+R3
+Z11 8C:/intelFPGA_lite/18.1/micro8/Memory.v
+Z12 FC:/intelFPGA_lite/18.1/micro8/Memory.v
+L0 34
+R4
+r1
+!s85 0
+31
+R5
+Z13 !s107 C:/intelFPGA_lite/18.1/micro8/Memory.v|
+Z14 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/intelFPGA_lite/18.1/micro8|C:/intelFPGA_lite/18.1/micro8/Memory.v|
+!i113 1
+R6
+R7
+R8
+vfull_adder
+R1
+!i10b 1
+!s100 BY;0_^1Ab6VFmbEjJbbOj1
+ITMgPn0::UHWSo[0O9EO]]0
+R2
+R0
+Z15 w1781107375
+Z16 8C:/intelFPGA_lite/18.1/micro8/Adder.v
+Z17 FC:/intelFPGA_lite/18.1/micro8/Adder.v
+L0 13
+R4
+r1
+!s85 0
+31
+R5
+Z18 !s107 C:/intelFPGA_lite/18.1/micro8/Adder.v|
+Z19 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/intelFPGA_lite/18.1/micro8|C:/intelFPGA_lite/18.1/micro8/Adder.v|
+!i113 1
+R6
+R7
+R8
+vhalf_adder
+R1
+!i10b 1
+!s100 RKCGMKGTT:AQ^^Zlg2MG20
+IU`NIB]EzVj[I@=j=_iXE^1
+R2
+R0
+R15
+R16
+R17
+L0 2
+R4
+r1
+!s85 0
+31
+R5
+R18
+R19
+!i113 1
+R6
+R7
+R8
+vimem
+R1
+!i10b 1
+!s100 RBl1[aaDnUl5lOTnoN8BU0
+Id6_UOdBOa:fm8?P9YiOmA0
+R2
+R0
+R3
+R11
+R12
+L0 1
+R4
+r1
+!s85 0
+31
+R5
+R13
+R14
+!i113 1
+R6
+R7
+R8
+vmicro8
+R9
+!i10b 1
+!s100 lV^65cYADENla:z[:5Aob2
+INbR]PPeKNaiFDWP@m3Tni3
+R2
+R0
+R3
+8C:/intelFPGA_lite/18.1/micro8/micro8.v
+FC:/intelFPGA_lite/18.1/micro8/micro8.v
+L0 1
+R4
+r1
+!s85 0
+31
+R10
+!s107 C:/intelFPGA_lite/18.1/micro8/micro8.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/intelFPGA_lite/18.1/micro8|C:/intelFPGA_lite/18.1/micro8/micro8.v|
+!i113 1
+R6
+R7
+R8
+vmux2to1
+R1
+!i10b 1
+!s100 @[ni8^CKSz:_Y]fJ^[XED2
+IXIfmGVXhl=k;24lde<=Wf0
+R2
+R0
+R3
+Z20 8C:/intelFPGA_lite/18.1/micro8/Shifter.v
+Z21 FC:/intelFPGA_lite/18.1/micro8/Shifter.v
+L0 1
+R4
+r1
+!s85 0
+31
+R5
+Z22 !s107 C:/intelFPGA_lite/18.1/micro8/Shifter.v|
+Z23 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/intelFPGA_lite/18.1/micro8|C:/intelFPGA_lite/18.1/micro8/Shifter.v|
+!i113 1
+R6
+R7
+R8
+vmy_and
+R1
+!i10b 1
+!s100 EL0?_5`ikB<Ia[@gH^>7]2
+I@HFO02TC4z?U=i<kl[^Ez3
+R2
+R0
+R3
+Z24 8C:/intelFPGA_lite/18.1/micro8/gates.v
+Z25 FC:/intelFPGA_lite/18.1/micro8/gates.v
+L0 9
+R4
+r1
+!s85 0
+31
+Z26 !s108 1781114392.000000
+Z27 !s107 C:/intelFPGA_lite/18.1/micro8/gates.v|
+Z28 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/intelFPGA_lite/18.1/micro8|C:/intelFPGA_lite/18.1/micro8/gates.v|
+!i113 1
+R6
+R7
+R8
+vmy_and8
+R1
+!i10b 1
+!s100 4fN;@D]cheG`djn>e8a4o0
+ISPQ]1=Q:0;lXIVOi5R@h]0
+R2
+R0
+R3
+R24
+R25
+L0 59
+R4
+r1
+!s85 0
+31
+R26
+R27
+R28
+!i113 1
+R6
+R7
+R8
+vmy_nor
+R1
+!i10b 1
+!s100 W0=D]RO:j_cY4=ZIegWD@3
+IQS6>oQLUl0gR4XeW;_i503
+R2
+R0
+R3
+R24
+R25
+L0 42
+R4
+r1
+!s85 0
+31
+R26
+R27
+R28
+!i113 1
+R6
+R7
+R8
+vmy_not
+R1
+!i10b 1
+!s100 J68J9ZLE5e[hK^aMlW2Zg3
+I7egk3W294AX9m`bBIPYej3
+R2
+R0
+R3
+R24
+R25
+L0 2
+R4
+r1
+!s85 0
+31
+R26
+R27
+R28
+!i113 1
+R6
+R7
+R8
+vmy_not8
+R1
+!i10b 1
+!s100 ;QmJ3o?hUA2kQ:AnoWb=>3
+Ig53S5nzL36k8g1ZfQ?j_l1
+R2
+R0
+R3
+R24
+R25
+L0 106
+R4
+r1
+!s85 0
+31
+R26
+R27
+R28
+!i113 1
+R6
+R7
+R8
+vmy_or
+R1
+!i10b 1
+!s100 o<CLgK77jDYWQFYGLIa@43
+Imd:?K:Ck1EaH7V:gMaV6]3
+R2
+R0
+R3
+R24
+R25
+L0 19
+R4
+r1
+!s85 0
+31
+R26
+R27
+R28
+!i113 1
+R6
+R7
+R8
+vmy_or8
+R1
+!i10b 1
+!s100 :@EzIG>zJf=1QmCKJX>9L1
+I83P^DE0TZROnN>k@o6lzX3
+R2
+R0
+R3
+R24
+R25
+L0 74
+R4
+r1
+!s85 0
+31
+R26
+R27
+R28
+!i113 1
+R6
+R7
+R8
+vmy_xnor
+R1
+!i10b 1
+!s100 iJRLJ2niX[lj2CiWF2i1X2
+IMa?j<Ym@2KN58nbVD_a`<3
+R2
+R0
+R3
+R24
+R25
+L0 49
+R4
+r1
+!s85 0
+31
+R26
+R27
+R28
+!i113 1
+R6
+R7
+R8
+vmy_xor
+R1
+!i10b 1
+!s100 B8BlVYj=VjW:;XiV>^TLR3
+IL4;6c0?1K5>U5Y8i[NZ@[2
+R2
+R0
+R3
+R24
+R25
+L0 30
+R4
+r1
+!s85 0
+31
+R26
+R27
+R28
+!i113 1
+R6
+R7
+R8
+vmy_xor8
+R1
+!i10b 1
+!s100 ndVTjjS:=lSA[ZFm[>VR83
+IB^ebom?d0<zW@:Y1O6?Ti1
+R2
+R0
+R3
+R24
+R25
+L0 92
+R4
+r1
+!s85 0
+31
+R26
+R27
+R28
+!i113 1
+R6
+R7
+R8
+vregfile
+R1
+!i10b 1
+!s100 0f:z>j^]QlXJ1do3h_`lm2
+If_JOd3?I8^gHTNbhhVnfA1
+R2
+R0
+R3
+8C:/intelFPGA_lite/18.1/micro8/Regfile.v
+FC:/intelFPGA_lite/18.1/micro8/Regfile.v
+L0 1
+R4
+r1
+!s85 0
+31
+R5
+!s107 C:/intelFPGA_lite/18.1/micro8/Regfile.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/intelFPGA_lite/18.1/micro8|C:/intelFPGA_lite/18.1/micro8/Regfile.v|
+!i113 1
+R6
+R7
+R8
+vripple_adder_8
+R1
+!i10b 1
+!s100 m57[XU5:T^51><DjPH9Vm1
+IS21lPml5H83:n[__]^6:D0
+R2
+R0
+R15
+R16
+R17
+L0 45
+R4
+r1
+!s85 0
+31
+R5
+R18
+R19
+!i113 1
+R6
+R7
+R8
+vshift_left
+R1
+!i10b 1
+!s100 GdL]XC69e51SL:LTMdIQg2
+IazFK`ZO`a9Qz1]<RBiLo[2
+R2
+R0
+R3
+R20
+R21
+L0 17
+R4
+r1
+!s85 0
+31
+R5
+R22
+R23
+!i113 1
+R6
+R7
+R8
+vshift_right
+R1
+!i10b 1
+!s100 li>8zEcSAUUgenzEh57n60
+IJ4iX7Mdm_h7<NKS]]Wa611
+R2
+R0
+R3
+R20
+R21
+L0 35
+R4
+r1
+!s85 0
+31
+R5
+R22
+R23
+!i113 1
+R6
+R7
+R8
+vshifter
+R1
+!i10b 1
+!s100 Dh:Bz@_SSF9]h[Ko=ZJ4j1
+I`QhBQM?f7RWlln^@hPfXT0
+R2
+R0
+R3
+R20
+R21
+L0 53
+R4
+r1
+!s85 0
+31
+R5
+R22
+R23
+!i113 1
+R6
+R7
+R8
+vsubtractor_8
+R1
+!i10b 1
+!s100 ``R>S<<IcBMe=F6jg3J?Y2
+I>MB8UOI<KzMm=Z:GaIk]I1
+R2
+R0
+R15
+R16
+R17
+L0 67
+R4
+r1
+!s85 0
+31
+R5
+R18
+R19
+!i113 1
+R6
+R7
+R8
+vtb_micro8
+R9
+!i10b 1
+!s100 2<1`:XXB@OK`jR@aXCNWi0
+IH1>[@;jS^7ESzKZNgZ<bQ3
+R2
+R0
+w1781114331
+8C:/intelFPGA_lite/18.1/micro8/tb_micro8.v
+FC:/intelFPGA_lite/18.1/micro8/tb_micro8.v
+L0 2
+R4
+r1
+!s85 0
+31
+R10
+!s107 C:/intelFPGA_lite/18.1/micro8/tb_micro8.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/intelFPGA_lite/18.1/micro8|C:/intelFPGA_lite/18.1/micro8/tb_micro8.v|
+!i113 1
+R6
+R7
+R8

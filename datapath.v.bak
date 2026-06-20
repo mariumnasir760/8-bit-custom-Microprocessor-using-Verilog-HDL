@@ -1,0 +1,190 @@
+// =====================================================
+//  MICRO8 — Block 8: Datapath
+//
+//  This block wires everything together:
+//  - Program Counter (PC)
+//  - Instruction Register (IR)
+//  - Register File
+//  - ALU
+//  - Instruction Memory (imem)
+//  - Data Memory (dmem)
+//
+//  It receives control signals from control_unit.v
+//  and routes data between all sub-modules
+//
+//  Data flow:
+//
+//  imem ──► IR ──► Decoder ──► RegFile ──► ALU ──► Result
+//   ▲                                                  │
+//   PC ◄── PC+1 or Jump                          RegFile/dmem
+//
+// =====================================================
+
+module datapath (
+    input  clk,
+    input  rst,
+
+    // ---- Control signals from Control Unit ----
+    input  ir_write,    // 1 = load new instruction into IR
+    input  pc_write,    // 1 = update program counter
+    input  pc_branch,   // 1 = jump to immediate, 0 = PC+1
+    input  reg_write,   // 1 = write result to register file
+    input  mem_read,    // 1 = read from data memory
+    input  mem_write,   // 1 = write to data memory
+    input  mem_to_reg,  // 1 = writeback from dmem, 0 = from ALU
+    input  alu_src_b,   // 1 = use immediate as B, 0 = use RS reg
+
+    // ---- Outputs back to Control Unit ----
+    output [3:0] opcode, // current instruction opcode
+    output       zero,   // ALU zero flag
+    output       carry   // ALU carry flag
+);
+
+    // ========================================
+    //  Internal Registers
+    // ========================================
+
+    reg [7:0] PC;   // Program Counter — points to next instruction
+    reg [7:0] IR;   // Instruction Register — holds current instruction
+
+    // Registered ALU result and memory data
+    // (held stable during WRITEBACK state)
+    reg [7:0] alu_result_reg;
+    reg [7:0] mem_data_reg;
+
+    // Registered flags (stable during writeback)
+    reg zero_reg, carry_reg;
+
+    // ========================================
+    //  Instruction Decode — break IR into fields
+    // ========================================
+
+    wire [3:0] op;       // opcode   = IR[7:4]
+    wire [1:0] rd_addr;  // dest reg = IR[3:2]
+    wire [1:0] rs_addr;  // src reg  = IR[1:0]
+    wire [3:0] imm4;     // immediate= IR[3:0]
+
+    assign op      = IR[7:4];
+    assign rd_addr = IR[3:2];
+    assign rs_addr = IR[1:0];
+    assign imm4    = IR[3:0];
+    assign opcode  = op;
+
+    // ========================================
+    //  Internal Wires
+    // ========================================
+
+    wire [7:0] instr;       // raw instruction from imem
+    wire [7:0] rd_data;     // register file RD output
+    wire [7:0] rs_data;     // register file RS output
+    wire [7:0] alu_b;       // ALU B operand (reg or immediate)
+    wire [7:0] alu_out;     // ALU result (combinational)
+    wire [7:0] wb_data;     // writeback data (ALU or dmem)
+    wire [7:0] dmem_out;    // data memory output
+    wire       alu_zero;    // ALU zero flag (combinational)
+    wire       alu_carry;   // ALU carry flag (combinational)
+
+    // ========================================
+    //  Program Counter Logic
+    // ========================================
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            PC <= 8'b0;           // reset to address 0
+        else if (pc_write) begin
+            if (pc_branch)
+                PC <= {4'b0000, imm4}; // JUMP to immediate address
+            else
+                PC <= PC + 8'd1;       // normal: go to next instruction
+        end
+    end
+
+    // ========================================
+    //  Instruction Register
+    // ========================================
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            IR <= 8'b0;
+        else if (ir_write)
+            IR <= instr;  // load new instruction from imem
+    end
+
+    // ========================================
+    //  ALU result and memory data registers
+    //  (capture outputs so they are stable
+    //   during WRITEBACK state)
+    // ========================================
+
+    always @(posedge clk) begin
+        alu_result_reg <= alu_out;
+        mem_data_reg   <= dmem_out;
+        zero_reg       <= alu_zero;
+        carry_reg      <= alu_carry;
+    end
+
+    // ========================================
+    //  ALU B operand MUX
+    //  alu_src_b = 0 → use RS register value
+    //  alu_src_b = 1 → use zero-extended immediate
+    // ========================================
+
+    assign alu_b = alu_src_b ? {4'b0000, imm4} : rs_data;
+
+    // ========================================
+    //  Writeback MUX
+    //  mem_to_reg = 0 → write ALU result to reg
+    //  mem_to_reg = 1 → write dmem data to reg
+    // ========================================
+
+    assign wb_data = mem_to_reg ? mem_data_reg : alu_result_reg;
+
+    // ========================================
+    //  Flags output to Control Unit
+    // ========================================
+
+    assign zero  = zero_reg;
+    assign carry = carry_reg;
+
+    // ========================================
+    //  Sub-module Instantiations
+    // ========================================
+
+    // Instruction Memory
+    imem IMEM (
+        .addr (PC),
+        .data (instr)
+    );
+
+    // Register File
+    regfile REGFILE (
+        .clk     (clk),
+        .rst     (rst),
+        .we      (reg_write),
+        .rd_addr (rd_addr),
+        .rs_addr (rs_addr),
+        .wd      (wb_data),
+        .rd_data (rd_data),
+        .rs_data (rs_data)
+    );
+
+    // ALU
+    alu ALU (
+        .a      (rd_data),
+        .b      (alu_b),
+        .opcode (op),
+        .result (alu_out),
+        .zero   (alu_zero),
+        .carry  (alu_carry)
+    );
+
+    // Data Memory
+    dmem DMEM (
+        .clk  (clk),
+        .we   (mem_write),
+        .addr ({4'b0000, imm4}),
+        .wd   (rd_data),
+        .rd   (dmem_out)
+    );
+
+endmodule

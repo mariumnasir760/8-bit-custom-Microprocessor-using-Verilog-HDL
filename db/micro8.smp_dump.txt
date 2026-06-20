@@ -1,0 +1,9 @@
+
+State Machine - |micro8|control_unit:CU|state
+Name state.HALTED state.WRITEBACK state.MEMORY state.EXECUTE state.DECODE state.FETCH 
+state.FETCH 0 0 0 0 0 0 
+state.DECODE 0 0 0 0 1 1 
+state.EXECUTE 0 0 0 1 0 1 
+state.MEMORY 0 0 1 0 0 1 
+state.WRITEBACK 0 1 0 0 0 1 
+state.HALTED 1 0 0 0 0 1 
